@@ -15,7 +15,7 @@ from torch.serialization import default_restore_location
 import sys
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
-from seq2seq.decode import beam_search_decode, decode
+from seq2seq.decode import beam_search_decode, beam_search_decode_relative, beam_search_decode_maxcand, decode
 from seq2seq.data.tokenizer import BPETokenizer
 from seq2seq import models, utils
 from seq2seq.data.dataset import Seq2SeqDataset, BatchSampler
@@ -46,7 +46,11 @@ def get_args():
     parser.add_argument('--max-len', default=128, type=int, help='maximum length of generated sequence')
     # Beam search decoding parameters
     parser.add_argument('--beam-size', default=5, type=int, help='beam size for beam search decoding')
-    parser.add_argument('--alpha', default=0.7, type=float, help='length normalization hyperparameter for beam search')
+    parser.add_argument('--alpha', default=0.0, type=float, help='length normalization hyperparameter for beam search (0 = no normalization)')
+    # Task 4.2: pruning strategies
+    parser.add_argument('--pruning', default='none', choices=['none', 'relative', 'maxcand'], help='pruning strategy for beam search')
+    parser.add_argument('--rp', default=0.6, type=float, help='relative threshold for relative threshold pruning')
+    parser.add_argument('--mc', default=2, type=int, help='maximum candidates per node')
     # BLEU computation arguments
     parser.add_argument('--bleu', action='store_true', help='If set, compute BLEU score after translation')
     parser.add_argument('--reference', type=str, help='Path to the reference file (one sentence per line, required if --bleu is set)')
@@ -244,6 +248,12 @@ def main(args):
                                       tgt_tokenizer=tgt_tokenizer,
                                       args=args,
                                       device=DEVICE)
+            elif args.pruning == 'relative':
+                prediction = beam_search_decode_relative(model, src_tokens, src_pad_mask, args.max_len, tgt_tokenizer,
+                                                         args, DEVICE, beam_size=args.beam_size, alpha=args.alpha, rp=args.rp)
+            elif args.pruning == 'maxcand':
+                prediction = beam_search_decode_maxcand(model, src_tokens, src_pad_mask, args.max_len, tgt_tokenizer,
+                                                        args, DEVICE, beam_size=args.beam_size, alpha=args.alpha, mc=args.mc)
             else:
                 prediction = beam_search_decode(model=model,
                                               src_tokens=src_tokens,
@@ -267,6 +277,8 @@ def main(args):
     logging.info(f'Wrote {len(translations)} lines to {args.output}')
     end_time = time.perf_counter()
     logging.info(f'Translation completed in {end_time - start_time:.2f} seconds')
+    avg_len = sum(len(tr.split()) for tr in translations) / max(len(translations), 1)
+    print(f"Average output length: {avg_len:.2f} words")
 
     # Compute BLEU score if requested
     if getattr(args, 'bleu', False):

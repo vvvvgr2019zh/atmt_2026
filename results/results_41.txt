@@ -1,0 +1,20 @@
+=== 4.1 k=5 alpha=0 ===
+[2026-12-07 18:01:21] Translation completed in 8.22 seconds
+Average output length: 8.80 words
+BLEU score: 25.06
+=== 4.1 k=5 alpha=0.5 ===
+[2026-12-07 18:01:30] Translation completed in 8.49 seconds
+Average output length: 9.04 words
+BLEU score: 24.43
+=== 4.1 k=5 alpha=1.0 ===
+[2026-12-07 18:01:39] Translation completed in 8.86 seconds
+Average output length: 10.50 words
+BLEU score: 21.23
+=== 4.1 k=5 alpha=1.5 ===
+[2026-12-07 18:01:50] Translation completed in 10.21 seconds
+Average output length: 12.44 words
+BLEU score: 18.19
+=== 4.1 k=5 alpha=2.0 ===
+[2026-12-07 18:02:01] Translation completed in 10.68 seconds
+Average output length: 13.22 words
+BLEU score: 16.20

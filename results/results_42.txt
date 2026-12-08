@@ -1,0 +1,12 @@
+=== 4.2 k=5 pruning=none ===
+[2026-12-07 18:02:10] Translation completed in 8.49 seconds
+Average output length: 8.80 words
+BLEU score: 25.06
+=== 4.2 k=5 pruning=relative --rp 0.6 ===
+[2026-12-07 18:02:14] Translation completed in 2.57 seconds
+Average output length: 10.60 words
+BLEU score: 20.40
+=== 4.2 k=5 pruning=maxcand --mc 2 ===
+[2026-12-07 18:02:22] Translation completed in 7.58 seconds
+Average output length: 8.68 words
+BLEU score: 24.69

@@ -1,0 +1,9 @@
+=== k=1 ===
+[2026-12-07 17:56:06] Translation completed in 1.76 seconds
+BLEU score: 19.96
+=== k=3 ===
+[2026-12-07 17:56:12] Translation completed in 4.93 seconds
+BLEU score: 24.89
+=== k=5 ===
+[2026-12-07 17:56:21] Translation completed in 8.64 seconds
+BLEU score: 25.06
